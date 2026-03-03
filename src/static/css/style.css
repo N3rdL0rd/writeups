@@ -538,6 +538,7 @@ img[alt$=">"] {
 
 img[alt$="<"] {
     float: left;
+    max-width: 40%;
 }
 
 img[alt$="><"] {
@@ -547,6 +548,7 @@ img[alt$="><"] {
     margin: auto;
     float: none!important;
 }
+
 
 /* --- Base Admonition Styling --- */
 .admonition {
@@ -568,107 +570,7 @@ img[alt$="><"] {
     padding: 0.75rem 1rem;
     margin: 0;
     /* Optional: Add an icon or text transform */
-    text-transform: uppercase;{% extends "_common.html" %}
-
-{% block title %}Home | N3rdL0rd's writeups{% endblock %}
-
-{% block head %}
-    <style>
-        /* Homepage specific styles */
-        .intro-card {
-            margin-bottom: 2rem;
-            border-bottom: 1px solid var(--dark-border-color);
-            padding-bottom: 2rem;
-        }
-
-        .post-list {
-            list-style: none;
-            padding: 0;
-        }
-
-        .post-item {
-            margin-bottom: 1.5rem;
-            padding: 1rem;
-            border: 1px solid var(--background-700);
-            border-radius: 6px;
-            background-color: var(--background-950);
-            transition: border-color 0.2s;
-        }
-
-        .post-item:hover {
-            border-color: var(--secondary-500);
-        }
-
-        .post-meta {
-            display: block;
-            font-size: 0.85rem;
-            color: var(--accent-400);
-            margin-bottom: 0.5rem;
-        }
-
-        .post-title {
-            margin: 0 0 0.5rem 0;
-            font-size: 1.5rem;
-        }
-        
-        .post-title a {
-            text-decoration: none;
-            color: var(--primary-300);
-        }
-
-        .post-title a:hover {
-            color: var(--secondary-400);
-        }
-
-        .post-excerpt {
-            color: var(--text-200);
-            margin: 0;
-        }
-    </style>
-{% endblock %}
-
-{% block main %}
-
-    <!-- Welcome Section -->
-    <section class="intro-card">
-        <h2>Welcome to the Grid</h2>
-        <p>
-            Hello! I am <strong>N3rdL0rd</strong>. This is where I document my journey through CTFs, 
-            Python development, and general tinkering.
-        </p>
-    </section>
-
-    <section>
-        <h3><i class="fa-solid fa-terminal"></i> Recent Posts</h3>
-        
-        {% if posts %}
-            <ul class="post-list">
-                {% for post in posts %}
-                <li class="post-item">
-                    <span class="post-meta">
-                        <i class="fa-regular fa-calendar"></i> {{ post.date }} &nbsp;|&nbsp; 
-                        <i class="fa-solid fa-tag"></i> {{ post.category }}
-                    </span>
-                    <h4 class="post-title">
-                        <a href="{{ post.url }}">{{ post.title }}</a>
-                    </h4>
-                    <p class="post-excerpt">
-                        {{ post.summary }}
-                    </p>
-                </li>
-                {% endfor %}
-            </ul>
-            
-            <p><a href="/posts">View Archive &rarr;</a></p>
-        {% else %}
-            <div class="admonition warning">
-                <p class="admonition-title">No Content</p>
-                <p>No posts found. Please run the generator.</p>
-            </div>
-        {% endif %}
-    </section>
-
-{% endblock %}
+    text-transform: uppercase;
     font-size: 0.85em;
     letter-spacing: 0.05em;
 }
